@@ -221,7 +221,7 @@
   end
 
   @testset "Atomic simulation preparation" begin
-    payload = JSON.parsefile(joinpath(@__DIR__, "mock", "payload3.json"))
+    payload = JSON.parsefile(joinpath(@__DIR__, "mock", "payload3.json"); dicttype=Dict{String,Any})
     payload["name"] = "atomic-preparation"
     previous = WebQuantumSavory.State(
       name="atomic-preparation",
@@ -3277,7 +3277,8 @@
     @test length(panic_logs) == 1
     @test isempty(error_logs)
     @test panic_logs[1]["id"] == state.simulation_panic["id"]
-    @test JSON.parse(JSON.json(WebQuantumSavory.serialize_state(state))) isa Dict
+    round_tripped = JSON.parse(JSON.json(WebQuantumSavory.serialize_state(state)))
+    @test round_tripped["simulation"]["simulation_panic"]["id"] == state.simulation_panic["id"]
 
     @test WebQuantumSavory.destroy_simulation(simulation_name)
   end

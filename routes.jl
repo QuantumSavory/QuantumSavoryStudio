@@ -64,8 +64,14 @@ end
 
 ########################################################
 
+# Genie's allownan=true can round Int64 tags through Float64 with JSON 1.x.
+function _tag_request_payload()
+  extract_payload(nothing, Genie.Requests.rawpayload();
+    parse_json=raw -> Genie.JSONParser.parse(raw; allownan=false))
+end
+
 route("/tag_preview", method="POST") do
-  payload = extract_payload(Genie.Requests.jsonpayload(), Genie.Requests.rawpayload())
+  payload = _tag_request_payload()
   preview = preview_tag_payload(payload)
   json(Dict(:success => true, preview...))
 end
@@ -91,7 +97,7 @@ end
 route("/tags/:name", method="POST") do
   simulation_name = string(params(:name))
   state = require_live_tag_state(simulation_name)
-  payload = extract_payload(Genie.Requests.jsonpayload(), Genie.Requests.rawpayload())
+  payload = _tag_request_payload()
   entry = attach_tag!(state, payload)
   json(Dict(:success => true, :entry => entry))
 end
@@ -111,7 +117,7 @@ end
 route("/tag_queries/:name", method="POST") do
   simulation_name = string(params(:name))
   state = require_live_tag_state(simulation_name)
-  payload = extract_payload(Genie.Requests.jsonpayload(), Genie.Requests.rawpayload())
+  payload = _tag_request_payload()
   entries = query_tags(state, payload)
   json(Dict(:success => true, :entries => entries))
 end
