@@ -29,7 +29,7 @@ TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 QuantumSavory = {rev = "master", url = "https://github.com/QuantumSavory/QuantumSavory.jl.git"}
 
 [compat]
-Base64 = "1.11.0"
+Base64 = "<0.0.1, 1, 1.11.0"
 CairoMakie = "0.15.0"
 ConcurrentSim = "1.5.0"
 Dates = "1.11.0"
