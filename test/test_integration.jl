@@ -1408,7 +1408,7 @@
       preview_response = make_request(
         "POST",
         "/tag_preview";
-        body=Dict("tag" => tag_spec("integration_preview", 9)),
+        body=Dict("tag" => tag_spec("integration_preview", 9.0)),
       )
       @test preview_response.status == 200
       preview = parse_response(preview_response)
@@ -1418,6 +1418,16 @@
       @test preview["tag"]["head"]["value"] == "integration_preview"
       @test preview["tag"]["fields"][1]["value"] == 9
       @test preview["rendered"] == "SymbolInt(:integration_preview, 9)::Tag"
+
+      # An Int64 tag can distinguish adjacent values beyond Float64 precision.
+      large_id = 9_007_199_254_740_993
+      large_preview = make_request(
+        "POST",
+        "/tag_preview";
+        body=Dict("tag" => tag_spec("integration_preview", large_id)),
+      )
+      @test large_preview.status == 200
+      @test parse_response(large_preview)["tag"]["fields"][1]["value"] == large_id
 
       malformed_preview = make_request(
         "POST",

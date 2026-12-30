@@ -284,7 +284,7 @@ function parse_pt_type(parameters::AbstractVector)
   result
 end
 
-function extract_payload(payload = nothing, raw_payload = nothing)
+function extract_payload(payload = nothing, raw_payload = nothing; parse_json=JSON.parse)
   # Helper: parse media type parameters (e.g., "application/json; charset=utf-8")
   _is_json_mediatype(s) = try
     s === nothing && return false
@@ -325,7 +325,7 @@ function extract_payload(payload = nothing, raw_payload = nothing)
   # Otherwise parse raw payload if available
   if isa(raw_payload, String)
     try
-      return JSON.parse(raw_payload)
+      return parse_json(raw_payload)
     catch parse_error
       throw(validation_error("Failed to parse JSON from raw payload", Dict{String, Any}("parse_error" => string(parse_error))))
     end
