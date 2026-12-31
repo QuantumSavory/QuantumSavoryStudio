@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MB4XHHJ4EYGBVGK887G6P2JP",
+  "session_id": "01a2c98a-2fbc-7131-aff7-0d645eaaff21",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-31T02:05:56.954911375Z",
+  "branch": "Krastanov/codex/studio-chromium-ubuntu-24",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/ci.yml"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "cb60f243a0e2",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 4169,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 392902,
+    "output_tokens": 1519,
+    "api_call_count": 8
+  },
+  "session_token_usage": {
+    "input_tokens": 44938,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 890734,
+    "output_tokens": 5235,
+    "api_call_count": 24
+  },
+  "redaction": {
+    "replacements": 6,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 6,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
